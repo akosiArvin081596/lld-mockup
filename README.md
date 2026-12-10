@@ -82,6 +82,39 @@ sudo docker run -d --name lld-mockup --restart unless-stopped \
   --memory 768m --cpus 1.5 --pids-limit 256 lld-mockup:$TAG
 ```
 
+## The live site: liquidlegacy.co
+
+Same VPS, added beside the staging mockup and touching nothing else: its own container, Nginx site and certificate. The staging site above stays as the preview for future changes.
+
+| What | Where |
+|---|---|
+| Code | the same checkout, `/opt/lld-mockup/app` |
+| App env (`chmod 600`, root only) | `/opt/lld-site/lld-site.env`: `SITE_URL=https://liquidlegacy.co` and its own `PROXY_SECRET`. No `CONTACT_DEMO_MODE`. |
+| Container | `lld-site`, published on `127.0.0.1:3481` |
+| Image optimizer cache | Docker volume `lld-site-cache` |
+| Nginx site | `/etc/nginx/sites-available/liquidlegacy.co`, from `deploy/nginx.liquidlegacy.co.conf` (www redirects to the apex) |
+| Certificate | `/etc/letsencrypt/live/liquidlegacy.co/` (apex and www), renewed by the existing certbot timer |
+| DNS (Squarespace) | `A @` and `A www` → 76.13.22.110. The Email Security records (SPF, DMARC, DKIM) and `_domainconnect` stay. |
+
+It's built with search indexing on and the contact form off. With `NEXT_PUBLIC_CONTACT_FORM=off`, the contact section shows a plain line instead of the form, plus the email in `contactDetails` once there is one. Drop the flag once SMTP delivery works.
+
+**Redeploy after a push to `main`:**
+
+```bash
+cd /opt/lld-mockup/app && sudo git pull --ff-only
+TAG=$(date +%Y%m%d-%H%M)
+sudo docker build -t lld-site:$TAG --build-arg SITE_URL=https://liquidlegacy.co \
+  --build-arg NEXT_PUBLIC_ALLOW_INDEXING=true --build-arg NEXT_PUBLIC_CONTACT_FORM=off .
+sudo docker rm -f lld-site
+sudo docker run -d --name lld-site --restart unless-stopped \
+  -p 127.0.0.1:3481:3000 --env-file /opt/lld-site/lld-site.env \
+  --read-only --tmpfs /tmp --mount type=volume,src=lld-site-cache,dst=/app/.next/cache \
+  --cap-drop=ALL --security-opt no-new-privileges \
+  --memory 768m --cpus 1.5 --pids-limit 256 lld-site:$TAG
+```
+
+**Rollback to the Squarespace page:** at Squarespace, delete the two custom A records and re-add the "Squarespace Defaults" preset (four A records for `@`, `CNAME www → ext-sq.squarespace.com`, and the HTTPS record). Old answers can stay cached for up to 4 hours. On the VPS, remove `/etc/nginx/sites-enabled/liquidlegacy.co`, run `nginx -t` and reload, then `docker rm -f lld-site`. Keep the certificate unless the domain is gone for good.
+
 ## Deploying to the VPS
 
 **Rules that keep it safe** (from the security review):

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 import { contact, contactDetails } from "@/content/site";
+import { contactFormEnabled } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 import { ContactForm } from "./contact/contact-form";
@@ -100,7 +101,30 @@ export function Contact() {
           className={cn(bigPanel, "flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-12 lg:py-8 xl:px-20 xl:py-10 [@media(min-width:1024px)_and_(max-height:800px)]:py-5")}
         >
           <div className="w-full max-w-[40rem] lg:mx-auto [@media(min-width:1700px)_and_(min-height:1000px)]:max-w-[50rem]">
-            <ContactForm />
+            {contactFormEnabled ? (
+              <ContactForm />
+            ) : (
+              // Form off (live site until email delivery exists): a plain contact line, never a form that sends nothing.
+              <div style={{ "--row": 0 } as CSSProperties} className="lld-row">
+                {contactDetails.email.trim() !== "" ? (
+                  <p className="text-[1.1875rem] leading-relaxed text-parchment">
+                    {contact.formOff.emailLead}{" "}
+                    <a
+                      href={`mailto:${contactDetails.email}`}
+                      className="underline decoration-bronze underline-offset-4 transition-colors duration-300 hover:text-gold"
+                    >
+                      {contactDetails.email}
+                    </a>
+                    .
+                  </p>
+                ) : (
+                  <>
+                    <p className="font-serif text-[1.75rem] leading-tight text-parchment sm:text-[2rem]">{contact.formOff.title}</p>
+                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-stone">{contact.formOff.body}</p>
+                  </>
+                )}
+              </div>
+            )}
 
             <dl style={{ "--row": 5 } as CSSProperties} className="lld-row mt-8 grid gap-x-8 gap-y-4 border-t border-bronze/30 pt-6 sm:grid-cols-2 lg:mt-6 lg:pt-5 [@media(min-width:1024px)_and_(max-height:800px)]:mt-4 [@media(min-width:1024px)_and_(max-height:800px)]:pt-4">
               {contact.guidance.map((item) => (

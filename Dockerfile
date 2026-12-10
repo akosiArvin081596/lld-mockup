@@ -20,8 +20,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG SITE_URL
 ARG NEXT_PUBLIC_ALLOW_INDEXING=false
+# "off" replaces the contact form with a plain contact line (live site, until email delivery exists).
+ARG NEXT_PUBLIC_CONTACT_FORM=on
 ENV SITE_URL=${SITE_URL} \
-    NEXT_PUBLIC_ALLOW_INDEXING=${NEXT_PUBLIC_ALLOW_INDEXING}
+    NEXT_PUBLIC_ALLOW_INDEXING=${NEXT_PUBLIC_ALLOW_INDEXING} \
+    NEXT_PUBLIC_CONTACT_FORM=${NEXT_PUBLIC_CONTACT_FORM}
 RUN test -n "$SITE_URL" || (echo "SITE_URL build arg is required" && exit 1)
 RUN pnpm build
 

@@ -293,6 +293,12 @@ export const contact = {
   honeypot: "Leave this field empty",
   privacyLink: { label: "Privacy policy", href: "/privacy" },
   emailInstead: "You can also email us at",
+  /** Shown in place of the form while it is off (NEXT_PUBLIC_CONTACT_FORM=off). */
+  formOff: {
+    title: "Our partnership inbox opens soon.",
+    body: "Contact details for new partners will be posted here shortly.",
+    emailLead: "To start a conversation, email us at",
+  },
   detailLabels: { email: "Email", phone: "Phone", location: "Office" },
   guidance: [
     {

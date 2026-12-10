@@ -89,7 +89,7 @@ export const legacy = {
       body: "Clear numbers, straight answers and one team that owns the result.",
     },
   ],
-  crestAlt: "The Liquid Legacy Distribution crest: a gold shield with a tree, a griffin, a lion and a portcullis, beneath a crown and laurel wreath.",
+  crestAlt: "The Liquid Legacy Distribution logo: a gold LLD monogram beneath a crown, inside a laurel wreath, over the company name.",
   barrelAlt: "The head of an old oak barrel with iron hoops, resting in a dark cellar.",
   sealImage: {
     src: "/media/legacy-seal.jpg",
@@ -353,7 +353,7 @@ export const footer = {
   navHeading: "Company",
   contactHeading: "Contact",
   legalHeading: "Legal",
-  /** The official crest with its lettering (crest-full.png) reads as the company name. */
+  /** The official logo with its lettering (logo-full.png) reads as the company name. */
   crestAlt: "Liquid Legacy Distribution",
 } as const;
 

@@ -43,8 +43,8 @@ export default function NotFound() {
             </div>
           </div>
           <div aria-hidden="true" className="hidden md:col-span-4 md:col-start-9 md:block">
-            <div className="relative mx-auto aspect-[1136/1146] w-full max-w-[20rem] opacity-80">
-              <Image src="/brand/crest-mark.png" alt="" fill sizes="20rem" className="object-contain" />
+            <div className="relative mx-auto aspect-[792/739] w-full max-w-[20rem] opacity-80">
+              <Image src="/brand/logo-mark.png" alt="" fill sizes="20rem" className="object-contain" />
             </div>
           </div>
         </div>

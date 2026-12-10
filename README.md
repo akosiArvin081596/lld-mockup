@@ -3,7 +3,7 @@
 The landing page for Liquid Legacy Distribution (wine and spirits distribution, est. 2026), plus the hand-built logo suite and the brand book.
 
 - **Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS 3.4, `class-variance-authority` primitives (house pattern), zod and nodemailer for the contact form. It runs as a standalone Node server.
-- **Look:** obsidian black, antique gold sampled from the crest, and parchment. Cinzel for labels, Cormorant Garamond for headlines, Libre Franklin for body.
+- **Look:** obsidian black, antique gold, and parchment. Cinzel for labels, Cormorant Garamond for headlines, Libre Franklin for body.
 
 ## What's where
 
@@ -13,8 +13,8 @@ The landing page for Liquid Legacy Distribution (wine and spirits distribution, 
 | `src/content/site.ts` | **All copy and editable facts** (contact details, states served). Edit here, not in components. |
 | `src/components/site/` | Page sections, header, footer, age gate |
 | `public/media/` | Photos, hero video (10 s seamless loop, 1080p and 720p) and poster |
-| `public/brand/` | Logo SVGs and the crest cutout used on the site |
-| `brand/` | Tokens, fonts, logo build scripts, media prompts |
+| `public/brand/` | The official logo crops used on the site (`logo-*.png`), plus the superseded Nov 17 vector drafts |
+| `brand/` | Tokens, fonts, logo build scripts, media prompts, and the client's logo sources (`brand/source/`) |
 | `brand-book/` | Brand book source (HTML) and its PDF build script |
 | `deliverables/` | **Hand-off files:** brand book PDF and the logo suite (SVG, PNG, ICO) |
 | `deploy/` | Nginx example |
@@ -130,8 +130,8 @@ Then put Nginx in front: see `deploy/nginx.conf.example` for HTTPS, HSTS, real c
 ## Media and brand assets
 
 - **Photos and hero video** were generated with Higgsfield for this project, then curated for realism. Prompts, models and the chosen takes are in `brand/media-prompts.md`. `node brand/scripts/process-media.mjs` rebuilds the web files from the raw downloads in `media-src/`, which isn't committed.
-- **Logos:** `pnpm logos` rebuilds every SVG, PNG and icon from `brand/scripts/build-logos.mjs`, using the OFL fonts in `brand/fonts/`.
-- **The crest** (`public/brand/crest-*.png`) is the client's supplied artwork with the background removed. It's a raster render meant for dark backgrounds. For print, embossing or light backgrounds, use the vector marks.
+- **The official logo** is Ryan's final design from Nov 27, 2026 (crown, laurel and LLD monogram over the lettering; the Nov 17 crest is retired). Masters and his brand guidelines are in `brand/source/2026-11-27-ryan/`. `node brand/scripts/build-official-logo.mjs` cuts the web files from the transparent master: `public/brand/logo-full.png` (hero, age gate, footer, og-image), `logo-mark.png` (404 page, app icons), `logo-lettering.png`, and the 2x header renders `logo-mark-88.png` and `logo-lettering-64.png`.
+- **Icons and the share card:** `pnpm logos` rebuilds the favicon, `icon.svg`, the apple-touch, manifest and maskable icons from `logo-mark.png`, and `og-image.jpg` from `logo-full.png`. It also rebuilds the Nov 17 vector drafts (SVG and PNG), which are superseded and no longer used on the site.
 - **Brand book:** `pnpm brand-book` renders `deliverables/LLD-Brand-Book.pdf`.
 
 Credits and licenses are in `CREDITS.md`.

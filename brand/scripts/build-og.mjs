@@ -1,6 +1,6 @@
 // Open Graph card: public/og-image.jpg (1200x630).
-// The client's official artwork (public/brand/crest-full.png: crest plus the
-// official "LIQUID LEGACY DISTRIBUTION" lettering) centred on the slate
+// The client's official logo (public/brand/logo-full.png: crown, laurel and LLD
+// over the "LIQUID LEGACY DISTRIBUTION" lettering) centred on the slate
 // texture, with one quiet descriptor line in letterspaced Libre Franklin caps.
 // The descriptor is outlined with opentype.js, so no system fonts are involved.
 //
@@ -43,17 +43,17 @@ const vignette = Buffer.from(
   </svg>`,
 );
 
-// official crest + lettering, trimmed to its artwork and centred
-const crestH = 500;
-const crest = await sharp(`${ROOT}/public/brand/crest-full.png`).trim({ threshold: 1 }).resize({ height: crestH }).png().toBuffer();
+// official logo, trimmed to its artwork and centred
+const crestH = 456;
+const crest = await sharp(`${ROOT}/public/brand/logo-full.png`).trim({ threshold: 1 }).resize({ height: crestH }).png().toBuffer();
 const cm = await sharp(crest).metadata();
-const crestTop = 58; // the artwork carries ~50px of soft shadow below the lettering
+const crestTop = 52;
 
 // descriptor line under the artwork, flanked by two short bronze hairlines
 const size = 13;
 const tracking = 0.32;
 const probe = outline(franklin, TAGLINE, size, tracking, 0, 0);
-const baseline = crestTop + crestH + 6;
+const baseline = crestTop + crestH + 50;
 const tx = (W - probe.width) / 2;
 const tag = outline(franklin, TAGLINE, size, tracking, tx, baseline);
 const ruleY = Math.round(baseline - size * 0.36);

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 40;
 
-/** The official artwork lockup: crest monogram beside the official lettering. */
+/** The official artwork lockup: the crowned LLD mark beside the official lettering. */
 function Logo({ className, tabbable = true }: { className?: string; tabbable?: boolean }) {
   return (
     <Link
@@ -22,20 +22,20 @@ function Logo({ className, tabbable = true }: { className?: string; tabbable?: b
     >
       {/* Pre-sharpened 2x renders shown at half their pixel size; width/height match the display size (no layout shift). */}
       <Image
-        src="/brand/official-monogram-88.png"
+        src="/brand/logo-mark-88.png"
         alt=""
-        width={51}
+        width={47}
         height={44}
         unoptimized
-        className="h-11 w-[50.5px]"
+        className="h-11 w-[47px]"
       />
       <Image
-        src="/brand/official-wordmark-64.png"
+        src="/brand/logo-lettering-64.png"
         alt=""
-        width={124}
+        width={149}
         height={32}
         unoptimized
-        className="h-8 w-[124px]"
+        className="h-8 w-[148.5px]"
       />
     </Link>
   );

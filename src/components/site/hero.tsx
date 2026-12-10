@@ -14,7 +14,7 @@ const SRC_720 = "/media/hero-720.mp4";
 const DESKTOP = "(min-width: 1024px)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
-const CREST = "/brand/crest-full.png";
+const CREST = "/brand/logo-full.png";
 
 /** Split the headline into two balanced lines for the masked rise. */
 function headlineLines(title: string): string[] {
@@ -33,7 +33,7 @@ function headlineLines(title: string): string[] {
 }
 
 /**
- * The signature moment: the official crest over the warehouse film, with a one-time load
+ * The signature moment: the official logo over the warehouse film, with a one-time load
  * sequence (motion-hero.css).
  *
  * Video: no `autoPlay` attribute and `preload="none"`, so nothing downloads until this
@@ -199,14 +199,14 @@ export function Hero() {
               <Image
                 src={CREST}
                 alt={legacy.crestAlt}
-                width={1440}
-                height={1631}
+                width={853}
+                height={973}
                 priority
                 sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px"
                 className="h-auto w-full"
               />
               <span aria-hidden="true" className="lld-glint lld-seq">
-                <Image src={CREST} alt="" width={1440} height={1631} sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px" priority className="h-auto w-full" />
+                <Image src={CREST} alt="" width={853} height={973} sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px" priority className="h-auto w-full" />
               </span>
             </div>
           </div>

@@ -129,7 +129,7 @@ ul.dash > li::before { content: ""; position: absolute; left: 0; top: 15px; widt
 
 .cover { background: #0d0c0b url("/public/media/texture-slate.jpg") center / cover no-repeat; }
 .cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 36% 50%, rgba(18, 17, 15, 0) 40%, rgba(18, 17, 15, 0.65) 100%); pointer-events: none; }
-.cover__crest { position: absolute; left: 260px; top: 104px; height: 872px; width: auto; z-index: 1; }
+.cover__logo { position: absolute; left: 236px; top: 104px; height: 872px; width: auto; z-index: 1; }
 .cover__title { position: absolute; left: 1192px; right: var(--m); bottom: 176px; z-index: 1; }
 .cover__title .display { font-size: 120px; line-height: 116px; color: var(--parchment); }
 .cover__meta { margin-top: 40px; font-size: 18px; line-height: 28px; color: var(--stone); }
@@ -159,13 +159,9 @@ ul.dash > li::before { content: ""; position: absolute; left: 0; top: 15px; widt
 .fig-caption .h4 + .caption { margin-top: 6px; }
 
 /* logo variation grid */
-.variations { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 300px 300px; gap: var(--g); margin-top: 48px; }
-.variation { background: var(--obsidian); position: relative; padding: 28px 32px; display: grid; grid-template-rows: 1fr auto; }
-.variation__art { display: flex; align-items: center; justify-content: center; min-height: 0; }
-.variation__art img { max-width: 100%; max-height: 100%; }
-.variation--wide { grid-column: span 3; }
-.variation--third { grid-column: span 2; }
-.variation__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 18px; }
+.variations { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); margin-top: 48px; min-height: 0; }
+.variation { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+.variation .panel { min-height: 0; overflow: hidden; }
 
 /* status note for proposals */
 .status { display: inline-block; font-family: var(--text); font-style: italic; font-size: 24px; line-height: 30px; color: var(--gold); }
@@ -226,11 +222,11 @@ figure { min-height: 0; }
 .bcard__name { font-family: var(--text); font-size: 28px; line-height: 34px; }
 .bcard__title { font-size: 14px; line-height: 20px; color: var(--stone); margin-top: 6px; }
 .bcard__contact { position: absolute; left: 44px; bottom: 40px; font-size: 13px; line-height: 21px; color: var(--parchment); font-variant-numeric: lining-nums; }
-.bcard__mark { position: absolute; right: 44px; bottom: 44px; height: 34px; width: auto; }
+.bcard__mark { position: absolute; right: 40px; bottom: 34px; height: 78px; width: auto; }
 
 /* letterhead, US Letter at 72 px/in x 0.94 */
 .letter { position: absolute; width: 576px; height: 745px; background: #f6f1e7; color: var(--ink); padding: 54px 58px; font-size: 10.5px; line-height: 16px; }
-.letter__lockup { height: 34px; width: auto; }
+.letter__lockup { height: 58px; width: auto; }
 .letter__rule { height: 1px; background: var(--gold-deep); opacity: 0.7; margin: 22px 0 40px; }
 .letter p + p { margin-top: 11px; }
 .letter__foot { position: absolute; left: 58px; right: 58px; bottom: 40px; font-size: 8.5px; line-height: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; border-top: 1px solid rgba(122, 92, 48, 0.4); padding-top: 10px; }

@@ -41,7 +41,9 @@ shop-a (card reader with garbled text on the counter), deliver-b (glowing sign w
 
 The first ambient clip (`media-src/hero-loop.mp4`) is kept as an alternative; Arvin asked for visible motion.
 
-### Official crest re-cut (revision 2)
+### Official crest re-cut (revision 2): retired
+Retired on Dec 10, 2026: the client's final logo (Ryan, Nov 27) replaced the crest, and these files were removed. See `brand/scripts/build-official-logo.mjs`.
+
 The background remover left a faint smoky haze around the lettering. `crest-full.png`, `crest-mark.png`,
 `official-monogram.png` and `official-wordmark.png` are now cut with a gold matte on top of it:
 alpha = remover alpha × smoothstep(saturation 0.12 to 0.24, or luminance above 0.55) × smoothstep(luminance 0.035 to 0.085).

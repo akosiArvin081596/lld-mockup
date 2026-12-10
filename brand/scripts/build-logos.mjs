@@ -9,8 +9,8 @@
 // Writes:
 //   brand/logos/<mark>.svg                    masters (gold)
 //   public/brand/<mark>-<color>.svg           web copies
-//   deliverables/logo-suite/svg|png|crest     client exports
-//   public/favicon.ico, icon.svg, apple-touch-icon.png, icon-*.png
+//   deliverables/logo-suite/svg|png|official  client exports (svg/png: the superseded Nov 17 vector drafts)
+//   public/favicon.ico, icon.svg, apple-touch-icon.png, icon-*.png  (from public/brand/logo-mark.png)
 //   deliverables/logo-suite/contact-sheet.png review sheet
 //   public/og-image.jpg                       via build-og.mjs
 import { mkdir, writeFile, copyFile } from "node:fs/promises";
@@ -817,7 +817,7 @@ const MARKS = {
 };
 
 async function main() {
-  for (const d of [OUT_MASTER, OUT_WEB, `${OUT_DELIV}/svg`, `${OUT_DELIV}/png`, `${OUT_DELIV}/crest`]) await mkdir(d, { recursive: true });
+  for (const d of [OUT_MASTER, OUT_WEB, `${OUT_DELIV}/svg`, `${OUT_DELIV}/png`, `${OUT_DELIV}/official`]) await mkdir(d, { recursive: true });
   const built = {};
   const metrics = {};
   // header lockup and footer seal first: the site references them already
@@ -848,8 +848,11 @@ async function main() {
         }
       }
     }
-    await copyFile(`${ROOT}/public/brand/crest-full.png`, `${OUT_DELIV}/crest/crest-full.png`);
-    await copyFile(`${ROOT}/public/brand/crest-mark.png`, `${OUT_DELIV}/crest/crest-mark.png`);
+    // the official logo (Ryan, Nov 27): the master PNGs plus the web crops (build-official-logo.mjs)
+    const SRC_LOGO = `${ROOT}/brand/source/2026-11-27-ryan`;
+    await copyFile(`${SRC_LOGO}/liquid-legacy-7-transparent.png`, `${OUT_DELIV}/official/liquid-legacy-transparent.png`);
+    await copyFile(`${SRC_LOGO}/liquid-legacy-8-background.png`, `${OUT_DELIV}/official/liquid-legacy-on-black.png`);
+    for (const f of ["logo-full", "logo-mark", "logo-lettering"]) await copyFile(`${ROOT}/public/brand/${f}.png`, `${OUT_DELIV}/official/${f}.png`);
   }
 
   await writeFile(`${OUT_MASTER}/metrics.json`, JSON.stringify(metrics, null, 2) + "\n");
@@ -874,19 +877,15 @@ function squareIcon(shape, size, { radius = 0.18, fill = 0.66, bg = OBSIDIAN, co
 }
 const rasterize = (svg, size) => sharp(Buffer.from(svg), { density: 72 * Math.max(1, 1024 / size) }).resize(size, size).png().toBuffer();
 
-// The site's head kit uses the client's OFFICIAL artwork (crown, laurel and
-// LLD cropped from the supplied crest, dark grounds only), set on obsidian.
-// The hand-built vector suite above is the "logo iterations" deliverable.
-const OFFICIAL_MONOGRAM = `${ROOT}/public/brand/official-monogram.png`;
+// The site's head kit uses the client's OFFICIAL logo (Ryan, Nov 27): the
+// crown, laurel and LLD mark without the lettering, set on obsidian.
+// The hand-built vector suite above is the superseded Nov 17 "logo iterations".
+const OFFICIAL_MARK = `${ROOT}/public/brand/logo-mark.png`;
 
-/** Official monogram, trimmed. The laurel ends still stop on straight horizontal cuts in the supplied cut-out, so the bottom 15% is faded out. */
+/** Official mark, trimmed to its artwork (the laurel is complete, so nothing is faded). */
 async function officialMark() {
-  const trimmed = await sharp(OFFICIAL_MONOGRAM).trim({ threshold: 1 }).png().toBuffer();
-  const { width, height } = await sharp(trimmed).metadata();
-  const fade = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0.84" stop-color="#fff" stop-opacity="1"/><stop offset="0.985" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="${width}" height="${height}" fill="url(#f)"/></svg>`,
-  );
-  const buf = await sharp(trimmed).composite([{ input: fade, blend: "dest-in" }]).png().toBuffer();
+  const buf = await sharp(OFFICIAL_MARK).trim({ threshold: 1 }).png().toBuffer();
+  const { width, height } = await sharp(buf).metadata();
   return { buf, width, height };
 }
 

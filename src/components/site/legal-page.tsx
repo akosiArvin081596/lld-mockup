@@ -5,7 +5,7 @@ import { brand, legalPages } from "@/content/site";
 type LegalKey = "privacy" | "terms" | "accessibility";
 
 /** Shared share image (same as the layout default). */
-const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: `${brand.name} crest` };
+const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: `${brand.name} logo` };
 
 /**
  * Per-page metadata for the legal pages. Next.js replaces (does not merge) the layout's

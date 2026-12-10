@@ -42,12 +42,5 @@ await sharp(`${SRC}/slate-a.png`)
   .toFile(`${OUT}/texture-slate.jpg`);
 console.log("photo texture-slate.jpg");
 
-// Crest: background removed from the supplied artwork (unaltered otherwise).
-// Full lockup (crest + wordmark) and crest-only crop. For dark backgrounds only.
-await sharp(`${SRC}/crest-nobg.png`).png({ compressionLevel: 9, effort: 10 }).toFile(`${BRAND}/crest-full.png`);
-await sharp(`${SRC}/crest-nobg.png`)
-  .extract({ left: 200, top: 120, width: 1040, height: 1050 })
-  .extend({ top: 48, bottom: 48, left: 48, right: 48, background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .png({ compressionLevel: 9, effort: 10 })
-  .toFile(`${BRAND}/crest-mark.png`);
-console.log("brand crest-full.png, crest-mark.png");
+// The Nov 17 crest cut-outs (crest-full.png, crest-mark.png) were retired on Dec 10, 2026, when the
+// client's final logo replaced the crest. Its web files come from brand/scripts/build-official-logo.mjs.

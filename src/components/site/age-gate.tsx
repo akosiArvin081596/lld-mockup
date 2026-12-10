@@ -63,7 +63,7 @@ if(isOpen())g.focus({preventScroll:true});
 })();`;
 
 /** Shows the gate only while it is open, and locks page scroll underneath it. */
-const CREST = "/brand/crest-full.png";
+const CREST = "/brand/logo-full.png";
 // The gate and hero crests use the same `sizes` (matching their rendered widths: about 200px on
 // phones, 240px small, 336px desktop), so the browser fetches one file for both.
 
@@ -140,14 +140,14 @@ export function AgeGate() {
             <Image
               src={CREST}
               alt={legacy.crestAlt}
-              width={1440}
-              height={1631}
+              width={853}
+              height={973}
               sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px"
               priority
               className="h-auto w-full"
             />
             <span aria-hidden="true" className="lld-glint">
-              <Image src={CREST} alt="" width={1440} height={1631} sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px" priority className="h-auto w-full" />
+              <Image src={CREST} alt="" width={853} height={973} sizes="(min-width: 1024px) 336px, (min-width: 640px) 240px, 200px" priority className="h-auto w-full" />
             </span>
           </div>
 

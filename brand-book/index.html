@@ -22,7 +22,16 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
       <feDisplacementMap in="speck" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="thread" x="-5%" y="-5%" width="110%" height="110%">
+    <!-- the gold render as a one-color ink stamp: flatten to ink, then the stamp speckle -->
+    <filter id="stamp-ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.102  0 0 0 0 0.094  0 0 0 0 0.082  0 0 0 1 0" result="flat"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.35" result="m"/>
+      <feComposite in="flat" in2="m" operator="in" result="speck"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="speck" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="thread"x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="turbulence" baseFrequency="0.9 0.08" numOctaves="1" seed="7" result="t"/>
       <feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
       <feTurbulence type="fractalNoise" baseFrequency="1.6 0.25" numOctaves="1" seed="2" result="s"/>
@@ -42,7 +51,7 @@
 
 <!-- 1. Cover -->
 <section class="page cover" data-folio="none">
-  <img class="cover__crest" src="/public/brand/crest-full.png" alt="Liquid Legacy Distribution crest">
+  <img class="cover__logo" src="/public/brand/logo-full.png" alt="Liquid Legacy Distribution logo">
   <div class="cover__title">
     <h1 class="display">Brand guidelines</h1>
     <p class="cover__meta">Edition 1.0<br>November 2026<br>Prepared by AlchemyDev</p>
@@ -158,38 +167,34 @@
   </div>
 </section>
 
-<!-- The crest -->
+<!-- The logo -->
 <section class="page page--obsidian" data-chapter="Logo">
   <div class="slate" style="position: absolute; top: 0; bottom: 0; left: 832px; right: 0;"></div>
-  <img src="/public/brand/crest-full.png" alt="The Liquid Legacy Distribution crest" style="position: absolute; left: 1036px; top: 100px; height: 880px;">
+  <img src="/public/brand/logo-full.png" alt="The Liquid Legacy Distribution logo: a crowned LLD monogram in a laurel wreath over the name" style="position: absolute; left: 990px; top: 100px; height: 880px;">
   <div class="frame" style="right: auto; width: 600px; grid-template-columns: 1fr; align-content: start;">
     <div class="stack">
-      <h2 class="display">The crest</h2>
+      <h2 class="display">The logo</h2>
       <p class="status" style="margin-top: 12px;">Primary logo</p>
-      <p class="body" style="margin-top: 36px; color: var(--parchment);">The crest, with its "Liquid Legacy Distribution" lettering, is the official logo. It's a full-color render and is used on dark backgrounds only: the website, presentations, signage and the cover of this book.</p>
-      <p class="body">Parts of it can be used alone: the crest without lettering, the crowned LLD monogram, and the lettering by itself.</p>
+      <p class="body" style="margin-top: 36px; color: var(--parchment);">A crown over the LLD monogram, framed by a laurel wreath, with the "Liquid Legacy Distribution" lettering below. It's a full-color gold render and the official logo, used on the website, presentations, signage, print and the cover of this book.</p>
+      <p class="body">The gold logo works on dark and on light backgrounds. Its two parts can be used alone: the mark (crown, wreath and monogram) and the lettering by itself.</p>
     </div>
     <table class="spec" style="margin-top: 48px;">
       <tr><td style="width: 46%; color: var(--stone);">Minimum size</td><td>240 px wide on screen, 60 mm in print</td></tr>
-      <tr><td style="color: var(--stone);">Never</td><td>Recolor it, place it on light backgrounds, or rebuild its artwork.</td></tr>
+      <tr><td style="color: var(--stone);">Never</td><td>Recolor it, rearrange its parts, or redraw its artwork.</td></tr>
     </table>
   </div>
 </section>
 
-<!-- Parts of the crest -->
+<!-- Parts of the logo -->
 <section class="page page--obsidian" data-chapter="Logo">
   <div class="frame" style="grid-template-rows: auto 1fr;">
-    <h2 class="h2" style="grid-column: 1 / -1;">Parts of the crest</h2>
-    <figure style="grid-column: 1 / span 4; display: grid; grid-template-rows: 1fr auto; margin-top: 48px;">
-      <div class="panel slate"><img src="/public/brand/crest-mark.png" alt="The crest without lettering" style="height: 440px;"></div>
-      <figcaption class="fig-caption"><div class="h4">The crest without lettering</div><p class="caption">When the name is already set nearby, or the space is square.</p></figcaption>
+    <h2 class="h2" style="grid-column: 1 / -1;">Parts of the logo</h2>
+    <figure style="grid-column: 1 / span 6; display: grid; grid-template-rows: 1fr auto; margin-top: 48px;">
+      <div class="panel slate"><img src="/public/brand/logo-mark.png" alt="The mark: crown, laurel wreath and LLD monogram" style="height: 440px;"></div>
+      <figcaption class="fig-caption"><div class="h4">The mark</div><p class="caption">Crown, wreath and monogram. When the name is set nearby, and for small, square spaces.</p></figcaption>
     </figure>
-    <figure style="grid-column: 5 / span 4; display: grid; grid-template-rows: 1fr auto; margin-top: 48px;">
-      <div class="panel slate"><img src="/public/brand/official-monogram.png" alt="The crowned LLD monogram" style="width: 360px;"></div>
-      <figcaption class="fig-caption"><div class="h4">The crowned LLD monogram</div><p class="caption">Avatars, closures and other small, square spaces.</p></figcaption>
-    </figure>
-    <figure style="grid-column: 9 / span 4; display: grid; grid-template-rows: 1fr auto; margin-top: 48px;">
-      <div class="panel slate"><img src="/public/brand/official-wordmark.png" alt="The lettering" style="width: 440px;"></div>
+    <figure style="grid-column: 7 / span 6; display: grid; grid-template-rows: 1fr auto; margin-top: 48px;">
+      <div class="panel slate"><img src="/public/brand/logo-lettering.png" alt="The lettering: Liquid Legacy Distribution" style="width: 600px;"></div>
       <figcaption class="fig-caption"><div class="h4">The lettering by itself</div><p class="caption">Long, narrow spaces. Never retyped in another typeface.</p></figcaption>
     </figure>
   </div>
@@ -200,15 +205,21 @@
   <div class="frame" style="grid-template-rows: auto 1fr; align-content: stretch;">
     <div style="grid-column: 1 / span 6;">
       <h2 class="h2">Logo variations</h2>
-      <p class="status" style="margin-top: 10px;">Proposed, for approval</p>
     </div>
-    <p class="body" style="grid-column: 8 / span 5; align-self: end;">These are flat vector variations drawn from the crest, for places a full-color render can't go: one-color print, foil, embroidery, engraving, small sizes and light backgrounds. They are proposals for approval; until they're approved, the official crest is the only logo in use.</p>
+    <p class="body" style="grid-column: 8 / span 5; align-self: end;">The logo comes in three versions. Gold is the default on dark and light grounds alike; the monochrome version is for places color can't go.</p>
     <div class="variations">
-      <div class="variation variation--wide"><div class="variation__art" style="padding: 0 24px;"><img src="/public/brand/lockup-horizontal-gold.svg" alt="Horizontal lockup" style="height: 104px;"></div><div class="variation__meta"><span class="h4">Horizontal lockup</span><span class="caption">Website header, letterhead, email signature, documents.</span></div></div>
-      <div class="variation variation--wide"><div class="variation__art" style="padding: 0 24px;"><img src="/public/brand/wordmark-gold.svg" alt="Wordmark" style="height: 92px;"></div><div class="variation__meta"><span class="h4">Wordmark</span><span class="caption">Cartons, packaging, places where the monogram already appears nearby.</span></div></div>
-      <div class="variation variation--third"><div class="variation__art"><img src="/public/brand/monogram-gold.svg" alt="Monogram" style="height: 188px;"></div><div class="variation__meta"><span class="h4">Monogram</span><span class="caption" style="text-align: right;">Favicon, social avatar, embossing, small spaces.</span></div></div>
-      <div class="variation variation--third"><div class="variation__art"><img src="/public/brand/seal-gold.svg" alt="Seal" style="height: 188px;"></div><div class="variation__meta"><span class="h4">Seal</span><span class="caption" style="text-align: right;">Case stamps, wax seals, stickers, merchandise.</span></div></div>
-      <div class="variation variation--third"><div class="variation__art"><img src="/public/brand/shield-gold.svg" alt="Shield" style="height: 188px;"></div><div class="variation__meta"><span class="h4">Shield</span><span class="caption" style="text-align: right;">One-color stand-in for the crest: foil, engraving, uniforms.</span></div></div>
+      <figure class="variation">
+        <div class="panel" style="background: var(--obsidian);"><img src="/public/brand/logo-full.png" alt="The gold logo on obsidian" style="height: 440px;"></div>
+        <figcaption class="fig-caption"><div class="h4">Dark background</div><p class="caption">Gold on obsidian. The primary version: the website, presentations, signage.</p></figcaption>
+      </figure>
+      <figure class="variation">
+        <div class="panel" style="background: var(--parchment);"><img src="/public/brand/logo-full.png" alt="The gold logo on parchment" style="height: 440px;"></div>
+        <figcaption class="fig-caption"><div class="h4">Light background</div><p class="caption">Gold on parchment or white. Letterhead, documents and print.</p></figcaption>
+      </figure>
+      <figure class="variation">
+        <div class="panel slate"><img src="/public/brand/logo-full.png" alt="The monochrome silver logo" style="height: 440px; filter: grayscale(1) brightness(1.18) contrast(1.08);"></div>
+        <figcaption class="fig-caption"><div class="h4">Monochrome</div><p class="caption">Silver and grey. One-color print, foil, engraving and embroidery.</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -218,48 +229,22 @@
   <div class="frame" style="grid-template-rows: auto 1fr;">
     <div style="grid-column: 1 / span 6;" class="stack">
       <h2 class="h2">Clear space</h2>
-      <p class="body">Keep clear space on every side equal to <span class="italic gold" style="font-size: 22px;">x</span>, the cap height of the "L" in the monogram.</p>
+      <p class="body">Keep clear space on every side equal to <span class="italic gold" style="font-size: 22px;">x</span>, the height of the crown.</p>
     </div>
-    <div style="grid-column: 8 / span 5;" class="stack">
+    <div style="grid-column: 7 / span 6;" class="stack">
       <h2 class="h2">Minimum sizes</h2>
-      <p class="body">Below these sizes the marks lose detail. Shown here at their screen minimum.</p>
+      <p class="body">Below these sizes the detail in the render fills in. Shown here at their screen minimum.</p>
     </div>
     <div style="grid-column: 1 / span 6; align-self: center;" id="clearspace-slot"></div>
-    <div style="grid-column: 8 / span 5; align-self: center;">
+    <div style="grid-column: 7 / span 6; align-self: center;">
       <table class="spec">
-        <thead><tr><th style="width: 38%;">Mark</th><th style="width: 26%;">Actual size</th><th>Screen</th><th>Print</th></tr></thead>
+        <thead><tr><th style="width: 24%;">Mark</th><th style="width: 42%;">Actual size</th><th>Screen</th><th>Print</th></tr></thead>
         <tbody>
-          <tr><td>Horizontal lockup</td><td><img src="/public/brand/lockup-horizontal-gold.svg" alt="" style="width: 120px;"></td><td class="num">120 px</td><td class="num">30 mm</td></tr>
-          <tr><td>Wordmark</td><td><img src="/public/brand/wordmark-gold.svg" alt="" style="width: 140px;"></td><td class="num">140 px</td><td class="num">35 mm</td></tr>
-          <tr><td>Monogram</td><td><img src="/public/brand/monogram-gold.svg" alt="" style="width: 24px;"></td><td class="num">24 px</td><td class="num">8 mm</td></tr>
-          <tr><td>Seal</td><td><img src="/public/brand/seal-gold.svg" alt="" style="width: 64px;"></td><td class="num">64 px</td><td class="num">18 mm</td></tr>
-          <tr><td>Shield</td><td><img src="/public/brand/shield-gold.svg" alt="" style="height: 32px;"></td><td class="num">32 px</td><td class="num">10 mm</td></tr>
+          <tr><td>Full logo</td><td><img src="/public/brand/logo-full.png" alt="" style="width: 240px;"></td><td class="num">240 px</td><td class="num">60 mm</td></tr>
+          <tr><td>Lettering</td><td><img src="/public/brand/logo-lettering.png" alt="" style="width: 280px;"></td><td class="num">280 px</td><td class="num">70 mm</td></tr>
+          <tr><td>Mark</td><td><img src="/public/brand/logo-mark.png" alt="" style="width: 88px;"></td><td class="num">88 px</td><td class="num">24 mm</td></tr>
         </tbody>
       </table>
-    </div>
-  </div>
-</section>
-
-<!-- Color versions -->
-<section class="page page--obsidian" data-chapter="Logo">
-  <div style="position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;">
-    <div class="quad" style="background: var(--obsidian);">
-      <h2 class="h2" style="position: absolute; left: var(--m); top: 72px;">Color versions</h2>
-      <img src="/public/brand/lockup-horizontal-gold.svg" alt="Lockup in gold on obsidian" style="height: 96px;">
-      <p class="quad__caption" style="left: var(--m); bottom: 56px; color: var(--stone);"><span class="h4" style="color: var(--parchment); font-size: 20px;">Gold on obsidian.</span> Primary.</p>
-    </div>
-    <div class="quad" style="background: #000 url('/public/media/partners-cellar.jpg') center 40% / cover;">
-      <div style="position: absolute; inset: 0; background: rgba(18, 17, 15, 0.62);"></div>
-      <img src="/public/brand/lockup-horizontal-parchment.svg" alt="Lockup in parchment over a photograph with a dark scrim" style="height: 96px; position: relative;">
-      <p class="quad__caption" style="left: 96px; bottom: 56px; color: rgba(239, 232, 218, 0.8);"><span class="h4" style="color: var(--parchment); font-size: 20px;">Parchment on obsidian or photography.</span> With a dark scrim.</p>
-    </div>
-    <div class="quad" style="background: var(--parchment);">
-      <img src="/public/brand/lockup-horizontal-ink.svg" alt="Lockup in ink on parchment" style="height: 96px;">
-      <p class="quad__caption" style="left: var(--m); color: var(--ink-muted);"><span class="h4" style="color: var(--ink); font-size: 20px;">Ink on parchment.</span> Light backgrounds and single-color print.</p>
-    </div>
-    <div class="quad" style="background: #e7dfcd;">
-      <img src="/public/brand/lockup-horizontal-gold-deep.svg" alt="Lockup in gold deep on parchment" style="height: 96px;">
-      <p class="quad__caption" style="left: 96px; color: var(--ink-muted);"><span class="h4" style="color: var(--ink); font-size: 20px;">Gold deep on parchment.</span> Premium light applications.</p>
     </div>
   </div>
 </section>
@@ -270,15 +255,15 @@
     <div class="misuse">
       <div class="misuse__intro">
         <h2 class="h2">Misuse</h2>
-        <p class="body">The marks are drawn once and used as supplied. These are the mistakes to catch before anything goes to print.</p>
+        <p class="body">The logo is supplied once, as finished artwork, and used as supplied. These are the mistakes to catch before anything goes to print.</p>
       </div>
-      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/lockup-horizontal-gold.svg" alt="" style="height: 44px; transform: scale(1.32, 0.78);"></div><p class="caption fig-caption">Don't stretch or squash.</p></div>
-      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/lockup-horizontal-gold.svg" alt="" style="height: 52px; filter: hue-rotate(150deg) saturate(2.4) brightness(1.05);"></div><p class="caption fig-caption">Don't recolor outside the palette.</p></div>
-      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/monogram-gold.svg" alt="" style="height: 150px; filter: drop-shadow(0 0 10px rgba(230, 211, 163, 0.95)) drop-shadow(5px 7px 2px #000);"></div><p class="caption fig-caption">Don't add shadows, glows or bevels to the vector marks.</p></div>
-      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/lockup-horizontal-gold.svg" alt="" style="height: 52px; transform: rotate(-12deg);"></div><p class="caption fig-caption">Don't rotate.</p></div>
-      <div class="misuse__tile"><div class="misuse__art" style="background: url('/public/media/partners-shop.jpg') 60% 30% / cover;"><img src="/public/brand/lockup-horizontal-parchment.svg" alt="" style="height: 52px;"></div><p class="caption fig-caption">Don't place on busy imagery without a scrim.</p></div>
-      <div class="misuse__tile"><div class="misuse__art" style="gap: 22px;"><img src="/public/brand/monogram-gold.svg" alt="" style="height: 100px;"><span style="font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-style: italic; font-size: 34px; line-height: 38px; color: var(--gold);">Liquid Legacy<br>Distribution</span></div><p class="caption fig-caption">Don't retype the wordmark in another typeface.</p></div>
-      <div class="misuse__tile"><div class="misuse__art" style="background: var(--parchment);"><img src="/public/brand/crest-full.png" alt="" style="height: 250px;"></div><p class="caption fig-caption">Don't place the full crest on a light background.</p></div>
+      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/logo-full.png" alt="" style="height: 220px; transform: scale(1.45, 0.72);"></div><p class="caption fig-caption">Don't stretch or squash.</p></div>
+      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/logo-full.png" alt="" style="height: 250px; filter: hue-rotate(150deg) saturate(2.4) brightness(1.05);"></div><p class="caption fig-caption">Don't recolor outside the three versions.</p></div>
+      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/logo-mark.png" alt="" style="height: 190px; filter: drop-shadow(0 0 12px rgba(230, 211, 163, 0.95)) drop-shadow(6px 8px 2px #000);"></div><p class="caption fig-caption">Don't add shadows, glows or outlines.</p></div>
+      <div class="misuse__tile"><div class="misuse__art"><img src="/public/brand/logo-full.png" alt="" style="height: 230px; transform: rotate(-12deg);"></div><p class="caption fig-caption">Don't rotate.</p></div>
+      <div class="misuse__tile"><div class="misuse__art" style="background: url('/public/media/partners-shop.jpg') 60% 30% / cover;"><img src="/public/brand/logo-full.png" alt="" style="height: 250px;"></div><p class="caption fig-caption">Don't place on busy imagery without a scrim.</p></div>
+      <div class="misuse__tile"><div class="misuse__art" style="flex-direction: column; gap: 14px;"><img src="/public/brand/logo-mark.png" alt="" style="height: 160px;"><span style="font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-style: italic; font-size: 30px; line-height: 34px; color: var(--gold); text-align: center;">Liquid Legacy<br>Distribution</span></div><p class="caption fig-caption">Don't retype the lettering in another typeface.</p></div>
+      <div class="misuse__tile"><div class="misuse__art" style="gap: 16px; padding: 0 20px;"><img src="/public/brand/logo-mark.png" alt="" style="height: 88px;"><img src="/public/brand/logo-lettering.png" alt="" style="width: 230px;"></div><p class="caption fig-caption">Don't separate or rearrange the mark and the lettering.</p></div>
     </div>
   </div>
 </section>
@@ -357,7 +342,7 @@
       <ul class="dash plain body" style="font-size: 19px; line-height: 30px;">
         <li>Sentence case everywhere: headlines, buttons and labels.</li>
         <li>No spaced-out capitals.</li>
-        <li>The logo lettering belongs to the crest artwork and is never retyped.</li>
+        <li>The logo lettering belongs to the logo artwork and is never retyped.</li>
       </ul>
     </div>
     <table class="spec" style="grid-column: 1 / -1; align-self: end;">
@@ -420,8 +405,8 @@
     <div class="chapter-head" style="grid-column: 1 / -1;"><span class="chapter-head__num">08</span><h2 class="h2">Graphic elements</h2></div>
     <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--g); align-content: end;">
       <figure>
-        <div class="panel slate" style="height: 500px;"><img src="/public/brand/crest-mark.png" alt="" style="height: 250px;"></div>
-        <figcaption class="fig-caption"><div class="h4">The crest</div><p class="caption" style="margin-top: 6px;">The hero element. Give it room, and show it on dark stone or obsidian.</p></figcaption>
+        <div class="panel slate" style="height: 500px;"><img src="/public/brand/logo-mark.png" alt="" style="width: 250px;"></div>
+        <figcaption class="fig-caption"><div class="h4">The mark</div><p class="caption" style="margin-top: 6px;">The hero element. Give it room; it reads best on dark stone or obsidian.</p></figcaption>
       </figure>
       <figure>
         <div class="panel" style="height: 500px; background: var(--obsidian); align-items: center; padding: 0 40px;">
@@ -429,7 +414,7 @@
             <li style="padding: 16px 0;">Stewardship</li><li style="padding: 16px 0;">Reach</li><li style="padding: 16px 0;">Accountability</li><li style="padding: 16px 0;">Responsibility</li>
           </ul>
         </div>
-        <figcaption class="fig-caption"><div class="h4">Gold rules</div><p class="caption" style="margin-top: 6px;">1 px, used to separate items in a list or to frame the crest, not as decoration everywhere.</p></figcaption>
+        <figcaption class="fig-caption"><div class="h4">Gold rules</div><p class="caption" style="margin-top: 6px;">1 px, used to separate items in a list or to frame the logo, not as decoration everywhere.</p></figcaption>
       </figure>
       <figure>
         <div class="panel" style="height: 500px; background: var(--obsidian); padding: 0 40px; justify-content: flex-start;">
@@ -449,14 +434,14 @@
             <svg style="position: absolute; inset: 0; width: 100%; height: 100%;"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
           </div>
         </div>
-        <figcaption class="fig-caption"><div class="h4">Texture</div><p class="caption" style="margin-top: 6px;">Dark slate behind the crest, and a fine film grain over photography.</p></figcaption>
+        <figcaption class="fig-caption"><div class="h4">Texture</div><p class="caption" style="margin-top: 6px;">Dark slate behind the logo, and a fine film grain over photography.</p></figcaption>
       </figure>
       <figure>
         <div class="panel" style="height: 500px; background: #b38a58; overflow: hidden;">
           <svg style="position: absolute; inset: 0; width: 100%; height: 100%;"><rect width="100%" height="100%" fill="#b38a58" filter="url(#fibre)"/></svg>
-          <svg viewBox="0 0 1000 1000" style="position: relative; width: 210px; transform: rotate(-8deg);" aria-hidden="true"><image href="/public/brand/seal-ink.svg" width="1000" height="1000" opacity="0.86" filter="url(#stamp)"/></svg>
+          <svg viewBox="0 0 792 739" style="position: relative; width: 220px; transform: rotate(-8deg);" aria-hidden="true"><image href="/public/brand/logo-mark.png" width="792" height="739" opacity="0.86" filter="url(#stamp-ink)"/></svg>
         </div>
-        <figcaption class="fig-caption"><div class="h4">The seal as a stamp</div><p class="caption" style="margin-top: 6px;">One color, on kraft cartons, wax and paper. This uses the proposed seal variation.</p></figcaption>
+        <figcaption class="fig-caption"><div class="h4">The mark as a stamp</div><p class="caption" style="margin-top: 6px;">One color, on kraft cartons, wax and paper. Production stamps need one-color line art from the designer.</p></figcaption>
       </figure>
     </div>
   </div>
@@ -478,19 +463,19 @@
   </div>
   <!-- front -->
   <div class="bcard bcard--front shadow-card" style="left: 136px; top: 290px;">
-    <img src="/public/brand/seal-gold.svg" alt="" style="width: 190px;">
+    <img src="/public/brand/logo-full.png" alt="" style="height: 256px;">
   </div>
   <!-- back -->
   <div class="bcard bcard--back shadow-card" style="left: 540px; top: 520px; transform: rotate(-3deg);">
     <div class="bcard__name">Name Surname</div>
     <div class="bcard__title">Title</div>
     <div class="bcard__contact">+1 (000) 000-0000<br>name@yourdomain.com</div>
-    <img class="bcard__mark" src="/public/brand/lockup-horizontal-gold.svg" alt="">
+    <img class="bcard__mark" src="/public/brand/logo-mark.png" alt="">
   </div>
-  <p class="mock-caption" style="left: 136px; width: 960px;">Business card, 3.5 × 2 in. The seal in gold on obsidian on the front; name, title and contact in parchment on the back, with a small lockup.</p>
+  <p class="mock-caption" style="left: 136px; width: 960px;">Business card, 3.5 × 2 in. The full logo in gold on obsidian on the front; name, title and contact in parchment on the back, with the mark.</p>
   <!-- letter -->
   <div class="letter shadow-paper" style="left: 1208px; top: 136px;">
-    <img class="letter__lockup" src="/public/brand/lockup-horizontal-ink.svg" alt="">
+    <img class="letter__lockup" src="/public/brand/logo-mark.png" alt="">
     <div class="letter__rule"></div>
     <p>November 17, 2026</p>
     <p style="margin-top: 26px;">Name Surname<br>Company<br>Street address<br>City, State ZIP</p>
@@ -501,7 +486,7 @@
     <p style="margin-top: 34px;">Name Surname<br>Title</p>
     <div class="letter__foot"><span>Liquid Legacy Distribution</span><span>Street address, City, State ZIP</span><span>name@yourdomain.com</span></div>
   </div>
-  <p class="mock-caption" style="left: 1208px; width: 576px;">Letterhead, US Letter. Horizontal lockup top left, a hairline below it, the address in the footer.</p>
+  <p class="mock-caption" style="left: 1208px; width: 576px;">Letterhead, US Letter: the mark top left, the address in the footer.</p>
 </section>
 
 <!-- Email signature and apparel -->
@@ -516,12 +501,12 @@
       <div style="margin-top: 44px; padding-top: 26px; border-top: 1px solid #ece9e3;">
         <div class="sig__name">Name Surname</div>
         <div class="sig__meta">Title, Liquid Legacy Distribution<br>+1 (000) 000-0000<br>name@yourdomain.com</div>
-        <img src="/public/brand/lockup-horizontal-ink.svg" alt="" style="width: 160px; margin-top: 20px;">
+        <img src="/public/brand/logo-mark.png" alt="" style="width: 96px; margin-top: 20px;">
         <div class="sig__note">Please enjoy responsibly.</div>
       </div>
     </div>
   </div>
-  <p class="mock-caption" style="left: 136px; width: 760px;">Email signature: name, title, phone and email, with the lockup at 160 px wide.</p>
+  <p class="mock-caption" style="left: 136px; width: 760px;">Email signature: name, title, phone and email, with the mark at 96 px wide.</p>
 
   <div style="position: absolute; left: 1024px; top: 0; right: 0; bottom: 0; overflow: hidden;">
     <svg viewBox="0 0 896 1080" style="width: 100%; height: 100%;" aria-hidden="true">
@@ -544,10 +529,10 @@
       <circle cx="315" cy="330" r="150" fill="none" stroke="#8a6d3f" stroke-width="12" stroke-dasharray="1.6 2.4"/>
       <circle cx="315" cy="330" r="138" fill="#1b1a17"/>
       <circle cx="315" cy="330" r="127" fill="none" stroke="#7a5c30" stroke-width="2" stroke-dasharray="5 3"/>
-      <image href="/public/brand/monogram-gold.svg" x="205" y="220" width="220" height="220" filter="url(#thread)"/>
+      <image href="/public/brand/logo-mark.png" x="200" y="222" width="230" height="215" filter="url(#thread)"/>
     </svg>
   </div>
-  <p class="mock-caption" style="left: 1104px; color: rgba(239,232,218,.85);">Apparel: an embroidered monogram patch on a dark work shirt.</p>
+  <p class="mock-caption" style="left: 1104px; color: rgba(239,232,218,.85);">Apparel: the mark as an embroidered patch on a dark work shirt.</p>
 </section>
 
 <!-- Case stamp and delivery vehicle -->
@@ -571,7 +556,7 @@
     <line x1="250" y1="220" x2="390" y2="220" stroke="#a37b4b" stroke-width="1" opacity="0.6"/>
     <!-- stamp -->
     <g transform="translate(206 248) rotate(-7 114 114)">
-      <image href="/public/brand/seal-ink.svg" width="228" height="228" opacity="0.84" filter="url(#stamp)"/>
+      <image href="/public/brand/logo-mark.png" y="7" width="228" height="213" opacity="0.84" filter="url(#stamp-ink)"/>
     </g>
     <defs>
       <linearGradient id="kraftShade" x1="0" x2="0" y1="0" y2="1">
@@ -580,7 +565,7 @@
       </linearGradient>
     </defs>
   </svg>
-  <p class="mock-caption" style="left: 136px; width: 640px;">Case stamp: the seal in one color on a kraft carton.</p>
+  <p class="mock-caption" style="left: 136px; width: 640px;">Case stamp: the mark in one color on a kraft carton.</p>
 
   <!-- box truck, side and rear -->
   <svg viewBox="0 0 1000 420" style="position: absolute; left: 780px; top: 480px; width: 840px;" aria-hidden="true">
@@ -594,8 +579,8 @@
     </g>
     <rect x="40" y="40" width="660" height="10" fill="#e8e5de"/>
     <rect x="40" y="290" width="660" height="2" fill="#7a5c30"/>
-    <rect x="80" y="122" width="580" height="104" fill="#f6f4ef"/>
-    <image href="/public/brand/lockup-horizontal-ink.svg" x="100" y="128" width="540" height="92"/>
+    <rect x="263" y="52" width="214" height="236" fill="#f6f4ef"/>
+    <image href="/public/brand/logo-full.png" x="273" y="60" width="194" height="221"/>
     <!-- cab -->
     <path d="M708 300 V104 Q708 96 716 96 H842 Q856 96 864 110 L912 196 Q918 206 930 210 L946 214 Q956 218 956 230 V300 Z" fill="#f6f4ef"/>
     <path d="M730 112 H836 Q846 112 852 122 L890 192 H730 Z" fill="#2d333a"/>
@@ -620,10 +605,10 @@
     <line x1="130" y1="48" x2="130" y2="296" stroke="#d8d4cb" stroke-width="2"/>
     <rect x="10" y="290" width="240" height="2" fill="#7a5c30"/>
     <g fill="#bfbab0"><rect x="14" y="70" width="6" height="22"/><rect x="14" y="250" width="6" height="22"/><rect x="240" y="70" width="6" height="22"/><rect x="240" y="250" width="6" height="22"/><rect x="118" y="150" width="6" height="40"/><rect x="136" y="150" width="6" height="40"/></g>
-    <image href="/public/brand/seal-ink.svg" x="34" y="78" width="76" height="76"/>
+    <image href="/public/brand/logo-mark.png" x="32" y="80" width="80" height="75"/>
     <rect x="18" y="306" width="28" height="12" fill="#b0463a"/><rect x="214" y="306" width="28" height="12" fill="#b0463a"/>
   </svg>
-  <p class="mock-caption" style="left: 800px; width: 984px;">Delivery vehicle: horizontal lockup in obsidian on the box side, the seal on the rear doors, a gold-deep hairline along the base.</p>
+  <p class="mock-caption" style="left: 800px; width: 984px;">Delivery vehicle: the full logo in gold on the box side, the mark on the rear doors, a gold-deep hairline along the base.</p>
 </section>
 
 <!-- Website -->
@@ -644,7 +629,7 @@
 <!-- Closing -->
 <section class="page cover" data-folio="none">
   <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; text-align: center;">
-    <img src="/public/brand/official-monogram.png" alt="" style="width: 300px;">
+    <img src="/public/brand/logo-mark.png" alt="" style="width: 300px;">
     <p class="h3" style="margin-top: 56px; color: var(--parchment);">Liquid Legacy Distribution</p>
     <p class="small" style="margin-top: 10px;">Brand guidelines 1.0, November 2026</p>
     <p class="small" style="margin-top: 6px;">Prepared by AlchemyDev</p>
@@ -678,16 +663,14 @@
   ];
   document.getElementById("pairings").innerHTML = pairs.map(([n, fg, bg, r]) => `<tr><td style="width:96px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:48px;background:${bg};color:${fg};font-family:var(--text);font-size:26px;box-shadow:inset 0 0 0 1px rgba(168,160,147,.25);">Aa</span></td><td>${n}</td><td class="num" style="text-align:right;">${r}</td></tr>`).join("");
 
-  // Clear-space diagram from the build metrics (x = cap height of the monogram L)
-  (async () => {
-    let x = 0.371;
-    try { x = (await (await fetch("/brand/logos/metrics.json")).json())["lockup-horizontal"].x; } catch {}
-    const H = 132, aspect = 5.1913, W = H * aspect, X = H * x;
+  // Clear-space diagram around the full logo (x = height of the crown, about 0.19 of the logo's height)
+  (() => {
+    const H = 420, aspect = 853 / 973, W = H * aspect, X = Math.round(H * 0.19);
     const u = (l, t) => `<div class="clearspace__unit" style="left:${l}px;top:${t}px;width:${X}px;height:${X}px;">x</div>`;
     document.getElementById("clearspace-slot").innerHTML = `
       <div class="clearspace" style="width:${W + 2 * X}px;height:${H + 2 * X}px;">
         <div class="clearspace__zone" style="inset:0;"></div>
-        <img src="/public/brand/lockup-horizontal-gold.svg" alt="" style="position:absolute;left:${X}px;top:${X}px;height:${H}px;">
+        <img src="/public/brand/logo-full.png" alt="" style="position:absolute;left:${X}px;top:${X}px;height:${H}px;">
         ${u(0, 0)}${u(W + X, 0)}${u(0, H + X)}${u(W + X, H + X)}
       </div>`;
     window.__clearspaceReady = true;

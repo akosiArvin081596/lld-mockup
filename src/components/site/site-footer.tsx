@@ -48,12 +48,12 @@ export function SiteFooter() {
           <div data-reveal="seal" {...slot(1)} className="relative w-fit">
             <Link href="/" aria-label={`${brand.name}, home`} className="block rounded-sm">
               <Image
-                src="/brand/crest-full.png"
+                src="/brand/logo-full.png"
                 alt={footer.crestAlt}
                 // Display-size width/height (no `sizes`): Next serves a small 1x/2x srcset, and the URL
                 // differs from the hero's priority crest, so its LCP check never confuses the two.
                 width={340}
-                height={385}
+                height={388}
                 loading="lazy"
                 className="h-auto w-[clamp(9rem,min(15vw,24svh),21.25rem)]"
               />
@@ -61,10 +61,10 @@ export function SiteFooter() {
             {/* Seal: one gold glint crosses the crest once it has emerged (the hero's lld-glint). */}
             <div aria-hidden="true" className="lld-glint seal-glint">
               <Image
-                src="/brand/crest-full.png"
+                src="/brand/logo-full.png"
                 alt=""
                 width={340}
-                height={385}
+                height={388}
                 loading="lazy"
                 className="h-auto w-[clamp(9rem,min(15vw,24svh),21.25rem)]"
               />
